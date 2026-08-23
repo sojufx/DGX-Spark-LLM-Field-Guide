@@ -4,8 +4,6 @@ Practical notes, configs, and benchmarks from running local LLMs on a single NVI
 
 > Tiny box. Huge memory. Very easy to anger.
 
-![DGX Spark survival rules](assets/dgx-spark-survival-card.png)
-
 ## What this is
 
 This repo is a field guide for people serving local models on DGX Spark with vLLM, NVFP4/FP8 models, long context, speculative decoding, and OpenAI-compatible agent workloads.
