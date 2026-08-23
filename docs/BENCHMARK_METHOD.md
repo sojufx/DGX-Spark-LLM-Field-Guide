@@ -2,6 +2,8 @@
 
 The goal is not to produce the biggest screenshot number. The goal is to understand whether a model feels good as a real local endpoint.
 
+This repo includes a reusable fixed-prompt runner in [`benchmarks/fixed_decode_bench.py`](../benchmarks/fixed_decode_bench.py).
+
 ## Minimum useful tests
 
 | Test | Why |
@@ -59,3 +61,45 @@ TTFT:
 notes:
 ```
 
+## Example commands
+
+Single user, 512-token output:
+
+```bash
+python3 benchmarks/fixed_decode_bench.py \
+  --api http://127.0.0.1:8000/v1/chat/completions \
+  --key "$VLLM_API_KEY" \
+  --model ornith \
+  --prompt generic \
+  --concurrency 1 \
+  --max-tokens 512 \
+  --repeat 2
+```
+
+Four concurrent users:
+
+```bash
+python3 benchmarks/fixed_decode_bench.py \
+  --api http://127.0.0.1:8000/v1/chat/completions \
+  --key "$VLLM_API_KEY" \
+  --model ornith \
+  --prompt code_edit \
+  --concurrency 4 \
+  --max-tokens 512 \
+  --repeat 2
+```
+
+Run all built-in prompt shapes after major backend or draft changes:
+
+```bash
+python3 benchmarks/fixed_decode_bench.py \
+  --api http://127.0.0.1:8000/v1/chat/completions \
+  --key "$VLLM_API_KEY" \
+  --model ornith \
+  --all-prompts \
+  --concurrency 1 \
+  --max-tokens 512 \
+  --repeat 2
+```
+
+Discard the first cold run when JIT/backend warmup is expected. Do not discard failures.

@@ -15,12 +15,21 @@ It is not an official leaderboard. It is a living notebook of things that worked
 ## Start here
 
 - [Getting started](docs/GETTING_STARTED.md)
+- [Operations runbook](docs/OPS_RUNBOOK.md)
+- [Troubleshooting playbook](docs/TROUBLESHOOTING.md)
+- [Compatibility matrix](docs/COMPATIBILITY_MATRIX.md)
+- [Client integration](docs/CLIENT_INTEGRATION.md)
+- [Memory planning](docs/MEMORY_PLANNING.md)
+- [Security checklist](docs/SECURITY_CHECKLIST.md)
 - [DGX Spark survival guide](docs/SURVIVAL_GUIDE.md)
 - [Safe vLLM configs](configs/VLLM_SAFE_CONFIGS.md)
 - [Benchmark methodology](docs/BENCHMARK_METHOD.md)
+- [Benchmark kit](benchmarks/fixed_decode_bench.py)
 - [Model scoreboard](docs/MODEL_SCOREBOARD.md)
 - [Community results](COMMUNITY_RESULTS.md)
 - [Blog-style survival guide](docs/DGX_SPARK_SURVIVAL_GUIDE.md)
+- [Glossary](docs/GLOSSARY.md)
+- [Recipe template](templates/RECIPE_TEMPLATE.md)
 
 ## Published recipes
 
@@ -36,6 +45,8 @@ It is not an official leaderboard. It is a living notebook of things that worked
 | [Ornith 1.5 35B-A3B NVFP4 DGX Spark Recipe](https://github.com/sojufx/Ornith-1.5-35B-A3B-NVFP4-DGX-Spark) | agentic coding / tool use / long-horizon work | 262K | native vLLM 0.27.2, NVFP4, Marlin MoE, FlashInfer, FP8 KV, qwen3_xml parser, medium thinking |
 
 ## Rules of thumb
+
+Before changing a model, runtime, or backend, read the [Getting started](docs/GETTING_STARTED.md), [Compatibility matrix](docs/COMPATIBILITY_MATRIX.md), [Memory planning](docs/MEMORY_PLANNING.md), and [Benchmark methodology](docs/BENCHMARK_METHOD.md) pages.
 
 1. Use FP8 KV for serious long-context serving.
 2. Cap prefill with `--max-num-batched-tokens`.
