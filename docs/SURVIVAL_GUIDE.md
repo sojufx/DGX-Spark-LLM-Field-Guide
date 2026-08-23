@@ -2,6 +2,8 @@
 
 Hard-won practical notes for running vLLM and large local models on DGX Spark / GB10.
 
+If you are setting up a new box, start with the [Getting started guide](GETTING_STARTED.md), then return here before pushing context length, concurrency, or speculative decoding.
+
 ## 1. Unified memory changes the failure mode
 
 Spark is not a normal desktop GPU with separate VRAM. GPU memory pressure and system memory pressure are tied together.
@@ -120,4 +122,3 @@ Then wait for shutdown, unplug power briefly, plug back in, and boot clean.
 When testing new models, keep one stable production launcher backed up.
 
 If an experiment crashes, restore the known-good script and restart the service instead of debugging from a broken state.
-

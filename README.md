@@ -14,6 +14,7 @@ It is not an official leaderboard. It is a living notebook of things that worked
 
 ## Start here
 
+- [Getting started](docs/GETTING_STARTED.md)
 - [DGX Spark survival guide](docs/SURVIVAL_GUIDE.md)
 - [Safe vLLM configs](configs/VLLM_SAFE_CONFIGS.md)
 - [Benchmark methodology](docs/BENCHMARK_METHOD.md)
