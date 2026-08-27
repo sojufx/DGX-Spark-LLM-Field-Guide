@@ -41,6 +41,7 @@ It is not an official leaderboard. It is a living notebook of things that worked
 | [Nemotron 3.5 Lightning 30B-A3B NVFP4 DGX Spark Recipe](https://github.com/sojufx/Nemotron-3.5-Lightning-30B-A3B-NVFP4-DGX-Spark-Recipe) | NVIDIA long-context MoE testbed | 1M | vLLM 0.27, NVIDIA DSpark, FP8 KV, Marlin MoE, Mamba/FlashInfer path |
 | [Qwen3.6 35B NVFP4 DGX Spark Recipe](https://github.com/sojufx/Qwen3.6-35B-NVFP4-DGX-Spark-Recipe) | fast coding / agent workload | 262K | native vLLM 0.27, RedHatAI DSpark K=8, FP8 KV, Marlin MoE |
 | [Ornith 1.5 35B-A3B NVFP4 DGX Spark Recipe](https://github.com/sojufx/Ornith-1.5-35B-A3B-NVFP4-DGX-Spark) | agentic coding / tool use / long-horizon work | 262K | native vLLM 0.27.2, NVFP4, Marlin MoE, FlashInfer, FP8 KV, qwen3_xml parser, medium thinking |
+| [Qwen3.8 Flash-Next GGUF DGX Spark Recipe](https://github.com/sojufx/sojufx-Qwen3.8-Flash-Next) | 177B-class MoE experiment on one Spark | 262K | llama.cpp qwen4exp branch, UD-IQ3_XXS GGUF (~82 GB), native 262K ctx, reasoning off for agents, not yet a daily driver |
 
 ## Rules of thumb
 
