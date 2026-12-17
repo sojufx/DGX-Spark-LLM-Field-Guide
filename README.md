@@ -33,15 +33,17 @@ It is not an official leaderboard. It is a living notebook of things that worked
 
 | Recipe | Best use | Context | Notes |
 |---|---|---:|---|
+| [Qwen4 35B-A3B NVFP4 DGX Spark Recipe](https://github.com/sojufx/Qwen4-35B-A3B-NVFP4-DGX-Spark-Recipe) | fastest daily driver: coding, agents, vision | 262K | SGLang day-0, RadixArk DFlash2, prefix cache; 259 tok/s single, 685 tok/s at 4 users. Optional [Lean checkpoint](https://huggingface.co/sojufx/Qwen4-35B-A3B-Lean-NVFP4): ~49% less thinking, same eval |
+| [Qwen3.8 Flash-Next FP4-Local DGX Spark Recipe](https://github.com/sojufx/Qwen3.8-Flash-Next-FP4-Local-DGX-Spark-Recipe) | NVIDIA's FP4-Local checkpoint, plain stack | 262K | exact MTP K=3, FP8 KV, 4 slots, vision and tools, localhost-only backend |
 | [DeepSeek V4 Flash One-Spark Stable Serve](https://github.com/sojufx/DeepSeek-V4-Flash-One-Spark-Stable-Serve) | huge MoE / DeepSeek at home | 128K | DS4 native server, memory admission guard, watchdog, OpenAI-compatible proxy |
 | [Laguna S 2.1 DGX Spark Recipe](https://github.com/sojufx/Laguna-S-2.1-DGX-Spark-Recipe) | daily-driver long-context endpoint | 250K | stable memory profile, DFlash, prefix cache |
 | [Ling 3.0 Flash DGX Spark Recipe](https://github.com/sojufx/Ling-3.0-Flash-DGX-Spark-Recipe) | Ling 3.0 Flash on one Spark | 256K | vLLM Ling path, MTP=1, FP8 KV, prefix cache, thinking off |
-| [Qwen3.8 27B NVFP4 DGX Spark Recipe](https://github.com/sojufx/Qwen3.8-27B-NVFP4-DGX-Spark-Recipe) | new Qwen coding / multimodal-capable agent experiments | 262K | vLLM 0.27.2, built-in MTP K=3, FP8 KV, FlashInfer cubin fix, thinking/tool parser notes |
+| [Qwopus3.8 27B Flash NVFP4 DGX Spark Recipe](https://github.com/sojufx/Qwen3.8-27B-NVFP4-DGX-Spark-Recipe) | quality-first dense Qwen coding / multimodal agent | 262K | my [ModelOpt NVFP4 conversion](https://huggingface.co/sojufx/Qwopus3.8-27B-Flash-NVFP4) (BF16 LM head, vision/MTP kept), SGLang DFlash2 K=16 |
 | [Qwen3.5 122B A10B DFlash DGX Spark Recipe](https://github.com/sojufx/Qwen3.5-122B-A10B-DFlash-DGX-Spark-Recipe) | large Qwen MoE / concise agent experiments | 128K | vLLM 0.26, NVFP4, MTP/DFlash notes, heavier than Laguna |
 | [Nemotron 3.5 Lightning 30B-A3B NVFP4 DGX Spark Recipe](https://github.com/sojufx/Nemotron-3.5-Lightning-30B-A3B-NVFP4-DGX-Spark-Recipe) | NVIDIA long-context MoE testbed | 1M | vLLM 0.27, NVIDIA DSpark, FP8 KV, Marlin MoE, Mamba/FlashInfer path |
 | [Qwen3.6 35B NVFP4 DGX Spark Recipe](https://github.com/sojufx/Qwen3.6-35B-NVFP4-DGX-Spark-Recipe) | fast coding / agent workload | 262K | native vLLM 0.27, RedHatAI DSpark K=8, FP8 KV, Marlin MoE |
 | [Ornith 1.5 35B-A3B NVFP4 DGX Spark Recipe](https://github.com/sojufx/Ornith-1.5-35B-A3B-NVFP4-DGX-Spark) | agentic coding / tool use / long-horizon work | 262K | native vLLM 0.27.2, NVFP4, Marlin MoE, FlashInfer, FP8 KV, qwen3_xml parser, medium thinking |
-| [Qwen3.8 Flash-Next GGUF DGX Spark Recipe](https://github.com/sojufx/sojufx-Qwen3.8-Flash-Next) | 177B-class MoE experiment on one Spark | 262K | llama.cpp qwen4exp branch, UD-IQ3_XXS GGUF (~82 GB), native 262K ctx, reasoning off for agents, not yet a daily driver |
+| [Qwen3.8 Flash-Next FP4 TensorFold Recipe](https://github.com/sojufx/sojufx-Qwen3.8-Flash-Next) | 177B-class MoE on one Spark | 262K | TensorFold v1.3.7 + my kernel/draft-head changes, FP8 KV, images/PDF/video; 153 tok/s single, 403 tok/s at 4 users |
 
 ## Rules of thumb
 
