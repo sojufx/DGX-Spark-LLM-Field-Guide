@@ -6,7 +6,8 @@ This is not a universal leaderboard. It is a practical “what would I actually 
 
 | Model | Best use | Context tested | Speed feel | Verdict |
 |---|---|---:|---|---|
-| Qwen4 35B-A3B NVFP4 (+ Lean checkpoint) | fastest daily driver: coding, agents, vision | 262K | 259 tok/s single, 685 at 4 users | keeper, current production |
+| Mistral 5 Nano (NemoChonk 95B-A7B) NVFP4 | smartest on one Spark: reasoning, agents, vision | 1M | 51 tok/s single, 121 at 4 users | keeper, current production |
+| Qwen4 35B-A3B NVFP4 (+ Lean checkpoint) | fastest daily driver: coding, agents, vision | 262K | 259 tok/s single, 685 at 4 users | keeper, fastest; previous production |
 | Qwen3.8 Flash-Next FP4 (TensorFold) | 177B-class MoE on one Spark | 262K | 153 tok/s single, 403 at 4 users | keeper |
 | DeepSeek V4 Flash IQ2XXS DS4 | huge MoE / tool-heavy reasoning experiments | 128K | slower raw decode, wild capability | keeper with guardrails |
 | Laguna S 2.1 NVFP4 | daily-driver long-context endpoint | 250K | steady | keeper |
