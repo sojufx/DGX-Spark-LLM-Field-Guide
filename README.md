@@ -33,7 +33,7 @@ It is not an official leaderboard. It is a living notebook of things that worked
 
 | Recipe | Best use | Context | Notes |
 |---|---|---:|---|
-| [Mistral 5 Nano (NemoChonk 95B-A7B) NVFP4 DGX Spark Recipe](https://github.com/sojufx/Mistral5-NemoChonk-Nano-NVFP4-DGX-Spark) | smartest model on one Spark: reasoning, agents, vision, 1M context | 1M | Mistral's vLLM fork + my SM121 patches, my [NVFP4 checkpoint](https://huggingface.co/sojufx/NemoChonk-Nano-95B-A7B-Preview-NVFP4), MTP; 51 tok/s single, 121 tok/s at 4 users |
+| [Mistral 5 Nano (NemoChonk 95B-A7B) NVFP4 DGX Spark Recipe](https://github.com/sojufx/Mistral5-NemoChonk-Nano-NVFP4-DGX-Spark) | smartest model on one Spark: reasoning, agents, vision, 1M context | 1M | Mistral's vLLM fork + my SM121 patches, my [NVFP4 checkpoint](https://huggingface.co/sojufx/NemoChonk-Nano-95B-A7B-Preview-NVFP4), MTP; 60 tok/s single, 139 tok/s at 4 users |
 | [Qwen4 35B-A3B NVFP4 DGX Spark Recipe](https://github.com/sojufx/Qwen4-35B-A3B-NVFP4-DGX-Spark-Recipe) | fastest daily driver: coding, agents, vision | 262K | SGLang day-0, RadixArk DFlash2, prefix cache; 259 tok/s single, 685 tok/s at 4 users. Optional [Lean checkpoint](https://huggingface.co/sojufx/Qwen4-35B-A3B-Lean-NVFP4): ~49% less thinking, same eval |
 | [Qwen3.8 Flash-Next FP4-Local DGX Spark Recipe](https://github.com/sojufx/Qwen3.8-Flash-Next-FP4-Local-DGX-Spark-Recipe) | NVIDIA's FP4-Local checkpoint, plain stack | 262K | exact MTP K=3, FP8 KV, 4 slots, vision and tools, localhost-only backend |
 | [DeepSeek V4 Flash One-Spark Stable Serve](https://github.com/sojufx/DeepSeek-V4-Flash-One-Spark-Stable-Serve) | huge MoE / DeepSeek at home | 128K | DS4 native server, memory admission guard, watchdog, OpenAI-compatible proxy |
