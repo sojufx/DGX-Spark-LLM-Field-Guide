@@ -6,7 +6,7 @@ This is not a universal leaderboard. It is a practical “what would I actually 
 
 | Model | Best use | Context tested | Speed feel | Verdict |
 |---|---|---:|---|---|
-| Mistral 5 Nano Lean (NemoChonk 95B-A7B) NVFP4 | smartest daily driver on one Spark: coding, reasoning, agents, vision | 1M | 115.3 tok/s single (code), 231.4 at 4 users (~60% fewer thinking tokens) | keeper, current production |
+| Mistral 5 Nano Lean (NemoChonk 95B-A7B) NVFP4 | smartest daily driver on one Spark: coding, reasoning, agents, vision | 1M | 126.3 tok/s single (code), 139.2 JSON, 243.9 at 4 users (~60% fewer thinking tokens) | keeper, current production |
 | Mistral 5 Nano (NemoChonk 95B-A7B) NVFP4 | full-thinking reference build: reasoning, agents, vision | 1M | ~91+ tok/s single, ~204+ at 4 users | keeper; superseded by Lean in production |
 | Qwen4 35B-A3B NVFP4 (+ Lean checkpoint) | fastest daily driver: coding, agents, vision | 262K | 259 tok/s single, 685 at 4 users | keeper, fastest; previous production |
 | Qwen3.8 Flash-Next FP4 (TensorFold) | 177B-class MoE on one Spark | 262K | 153 tok/s single, 403 at 4 users | keeper |
@@ -26,7 +26,7 @@ Use this when someone asks “what should I run first?” rather than asking for
 
 | If you want | Start with | Why |
 |---|---|---|
-| smartest daily-driver endpoint (1M context) | Mistral 5 Nano Lean NVFP4 + retrained MTP drafter (vLLM) | 115.3 tok/s single (code), 231.4 at 4 users, 1M context, vision, tools; ~60% fewer thinking tokens (2.5–2.8× faster real-world completion) |
+| smartest daily-driver endpoint (1M context) | Mistral 5 Nano Lean NVFP4 + retrained MTP drafter (vLLM) | 126.3 tok/s single (code), 139.2 JSON, 243.9 at 4 users, 1M context, vision, tools; ~60% fewer thinking tokens (2.5–2.8× faster real-world completion) |
 | fastest stable coding-agent endpoint | Qwen4 35B-A3B NVFP4 + DFlash2 (SGLang) | 259 tok/s single, 685 at 4 users, 262K context, prefix cache; Lean checkpoint thinks ~49% less |
 | previous fast agent endpoint (vLLM) | Qwen3.6 35B-A3B NVFP4 + RedHatAI DSpark | strong aggregate throughput, 262K context, mature recipe |
 | long-context daily driver | Laguna S 2.1 NVFP4 + DFlash | stable memory profile and production feel at very long context |
@@ -40,7 +40,7 @@ For a new Spark owner, the order is usually: verify hardware, run a known-good s
 
 ### Smartest daily driver (current production)
 
-Use Mistral 5 Nano Lean NVFP4 on one Spark for 1M context, vision, tool calling, and coding/reasoning agents: **115.3 tok/s** single user on code (114.9 prose, up to 128.7 structured JSON) and **231.4 tok/s** aggregate at 4 users, with ~60% fewer thinking tokens than standard Nano (HumanEval 160/164 with 64% fewer tokens, GSM8K 59/60 with 58% fewer — ~2.5–2.8× faster wall-clock completion). Uses our sparse 4-bit `nemo_moe4` kernel (trunk + drafter), NVFP4 MTP layer 40 + NVFP4 32K Lean draft head, Hybrid GPU Suffix, and the published retrained Lean drafter (`drafter/drafter5.safetensors`).
+Use Mistral 5 Nano Lean NVFP4 on one Spark for 1M context, vision, tool calling, and coding/reasoning agents: **126.3 tok/s** single user on code edits (115.3 code from scratch, 114.9 prose, up to **139.2 tok/s** structured JSON), **238.7–243.9 tok/s** aggregate at 4 users, and **101 tok/s effective** on real 31K-token multi-turn agent coding, with ~60% fewer thinking tokens than standard Nano (HumanEval 160/164 with 64% fewer tokens, GSM8K 59/60 with 58% fewer — ~2.5–2.8× faster wall-clock completion). Uses our `sm_121a` CUDA kernel stack (`moe4` v2 up to 16 tokens / 8 users with thanks to `@pos-ei-don`, `nemo_gdp_cuda`, `nemo_sparse_w2`, non-overlapped `nemo_dense_nvfp4`), NVFP4 MTP layer 40 + NVFP4 32K Lean draft head, Hybrid GPU Suffix, and the published retrained Lean drafter (`drafter/drafter5.safetensors`).
 
 Recipe:
 
