@@ -7,6 +7,7 @@ This is not a universal leaderboard. It is a practical “what would I actually 
 | Model | Best use | Context tested | Speed feel | Verdict |
 |---|---|---:|---|---|
 | Mistral 5 Nano Lean (NemoChonk 95B-A7B) NVFP4 | smartest daily driver on one Spark: coding, reasoning, agents, vision | 1M | 126.3 tok/s single (code), 139.2 JSON, 243.9 at 4 users (~60% fewer thinking tokens) | keeper, current production |
+| Agnes 3.1 Pro (198B-A8.3B) NVFP4 | 198B MoE + 51B SSD n-gram table on one Spark: coding, vision, tool calling | 262K | 70 tok/s single (code), 83 JSON, 150+ at 4 users (thinking off) | keeper |
 | Mistral 5 Nano (NemoChonk 95B-A7B) NVFP4 | full-thinking reference build: reasoning, agents, vision | 1M | ~91+ tok/s single, ~204+ at 4 users | keeper; superseded by Lean in production |
 | Qwen4 35B-A3B NVFP4 (+ Lean checkpoint) | fastest daily driver: coding, agents, vision | 262K | 259 tok/s single, 685 at 4 users | keeper, fastest; previous production |
 | Qwen3.8 Flash-Next FP4 (TensorFold) | 177B-class MoE on one Spark | 262K | 153 tok/s single, 403 at 4 users | keeper |
@@ -27,6 +28,7 @@ Use this when someone asks “what should I run first?” rather than asking for
 | If you want | Start with | Why |
 |---|---|---|
 | smartest daily-driver endpoint (1M context) | Mistral 5 Nano Lean NVFP4 + retrained MTP drafter (vLLM) | 126.3 tok/s single (code), 139.2 JSON, 243.9 at 4 users, 1M context, vision, tools; ~60% fewer thinking tokens (2.5–2.8× faster real-world completion) |
+| largest fast Qwen4-class MoE (198B) on one Spark | Agnes 3.1 Pro NVFP4 + SSD PLE + DFlash2 (SGLang) | 70 tok/s single (code, 83 JSON), 150+ at 4 users (thinking off), 262K context, vision, tools; LoopDedup saves 11.25 GiB RAM |
 | fastest stable coding-agent endpoint | Qwen4 35B-A3B NVFP4 + DFlash2 (SGLang) | 259 tok/s single, 685 at 4 users, 262K context, prefix cache; Lean checkpoint thinks ~49% less |
 | previous fast agent endpoint (vLLM) | Qwen3.6 35B-A3B NVFP4 + RedHatAI DSpark | strong aggregate throughput, 262K context, mature recipe |
 | long-context daily driver | Laguna S 2.1 NVFP4 + DFlash | stable memory profile and production feel at very long context |
@@ -49,6 +51,20 @@ https://github.com/sojufx/Mistral5-Nano-Lean-NVFP4-DGX-Spark
 Lean checkpoint (+ retrained drafter):
 
 https://huggingface.co/sojufx/NemoChonk-Nano-95B-A7B-Lean-NVFP4
+
+### 198B-class MoE with SSD n-gram table on one Spark
+
+Use Agnes 3.1 Pro NVFP4 on SGLang when you want the full 198B-parameter (147B LLM + 51B Engram n-gram table + vision) model on a single Spark: **70 tok/s** single-user code (up to **83 tok/s** JSON, thinking off), **150+ tok/s** aggregate at 4 users, **1,760 tok/s** 16K prefill, 262K context, vision, and tool calling. Streams the 47.7 GiB FP8 n-gram table off SSD, deduplicates the 8 byte-identical looped layers (`-11.25 GiB` RAM), and pairs with an MXFP8-quantized 56-layer DFlash2 drafter + GB10 FlashInfer tactics.
+
+Recipe:
+
+https://github.com/sojufx/Agnes-3.1-Pro-NVFP4-DGX-Spark
+
+Checkpoints:
+
+https://huggingface.co/sojufx/Agnes-3.1-Pro-NVFP4
+
+https://huggingface.co/sojufx/Agnes-3.1-Pro-DFlash2-MXFP8
 
 ### Biggest model that actually ran at home
 
